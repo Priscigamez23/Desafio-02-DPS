@@ -1,0 +1,100 @@
+import React, { useState } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
+
+export default function HomeScreen({ navigation }) {
+
+  const [habits, setHabits] = useState([
+    { id: '1', nombre: 'Ejercicio 🏃‍♀️', done: false },
+    { id: '2', nombre: 'Leer 📚', done: false },
+    { id: '3', nombre: 'Meditar 🧘‍♀️', done: false },
+    { id: '4', nombre: 'Beber agua 💧', done: false }
+  ]);
+
+  const toggleHabit = (id) => {
+    const updated = habits.map(h =>
+      h.id === id ? { ...h, done: !h.done } : h
+    );
+    setHabits(updated);
+  };
+
+  const completed = habits.filter(h => h.done).length;
+
+  return (
+    <View style={styles.container}>
+      
+      <Text style={styles.title}>Hola! 💖</Text>
+      <Text style={styles.subtitle}>Tus hábitos de hoy</Text>
+
+      {/* PROGRESO */}
+      <View style={styles.progressBox}>
+        <Text>{completed} / {habits.length} completados</Text>
+
+        <View style={styles.progressBar}>
+          <View style={{
+            width: `${(completed / habits.length) * 100}%`,
+            height: 10,
+            backgroundColor: '#FF8FAB',
+            borderRadius: 10
+          }} />
+        </View>
+      </View>
+
+      {/* LISTA */}
+      <FlatList
+        data={habits}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={[
+              styles.card,
+              { backgroundColor: item.done ? '#D8F3DC' : '#FFC2D1' }
+            ]}
+            onPress={() =>
+              navigation.navigate("Detalle", {
+                habit: item,
+                toggleHabit
+              })
+            }
+          >
+            <Text>{item.nombre}</Text>
+          </TouchableOpacity>
+        )}
+      />
+
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#FFF0F5',
+    padding: 20
+  },
+  title: {
+    fontSize: 26,
+    color: '#FF8FAB',
+    fontWeight: 'bold'
+  },
+  subtitle: {
+    marginBottom: 10,
+    color: '#555'
+  },
+  progressBox: {
+    backgroundColor: '#fff',
+    padding: 15,
+    borderRadius: 15,
+    marginBottom: 15
+  },
+  progressBar: {
+    height: 10,
+    backgroundColor: '#eee',
+    borderRadius: 10,
+    marginTop: 5
+  },
+  card: {
+    padding: 15,
+    borderRadius: 15,
+    marginBottom: 10
+  }
+});

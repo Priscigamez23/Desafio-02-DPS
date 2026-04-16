@@ -1,0 +1,135 @@
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+export default function HabitDetailScreen({ route, navigation }) {
+  const { habit, toggleHabit } = route.params;
+
+  return (
+    <View style={styles.container}>
+      
+      {/* TÍTULO */}
+      <Text style={styles.title}>{habit.nombre}</Text>
+
+      {/* TARJETA BONITA */}
+      <View style={styles.card}>
+        
+        {/* MENSAJE BONITO (como antes 💖) */}
+        <Text style={styles.message}>
+          {habit.done ? "¡Lo lograste! 🎉 Sigue así 💖" : "Vas bien 🌸 ¡Tú puedes!"}
+        </Text>
+
+        {/* ESTADO */}
+        <Text style={styles.status}>
+          Estado: {habit.done ? "Completado ✅" : "Pendiente ❌"}
+        </Text>
+
+        {/* PROGRESO VISUAL */}
+        <View style={styles.progressBar}>
+          <View style={{
+            width: habit.done ? '100%' : '30%',
+            height: 12,
+            backgroundColor: '#FF8FAB',
+            borderRadius: 10
+          }} />
+        </View>
+
+        <Text style={styles.progressText}>
+          {habit.done ? "100% completado 🎉" : "En progreso 🌸"}
+        </Text>
+
+        {/* NOTA BONITA */}
+        <Text style={styles.note}>
+          {habit.done 
+            ? "¡Sigue manteniendo este hábito! 💪✨" 
+            : "Intenta completarlo hoy 💖"}
+        </Text>
+
+      </View>
+
+      {/* BOTÓN */}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => {
+          toggleHabit(habit.id);
+          navigation.goBack();
+        }}
+      >
+        <Text style={styles.buttonText}>
+          {habit.done 
+            ? "Marcar como pendiente ❌" 
+            : "Marcar como completado 💖"}
+        </Text>
+      </TouchableOpacity>
+
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#FFF0F5',
+    padding: 20,
+    justifyContent: 'center'
+  },
+  title: {
+    fontSize: 26,
+    color: '#FF8FAB',
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 20
+  },
+  card: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 20,
+    marginBottom: 20,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 10
+  },
+  message: {
+    fontSize: 18,
+    textAlign: 'center',
+    color: '#FF8FAB',
+    fontWeight: 'bold',
+    marginBottom: 10
+  },
+  status: {
+    textAlign: 'center',
+    marginBottom: 10,
+    color: '#333'
+  },
+  progressBar: {
+    height: 12,
+    backgroundColor: '#eee',
+    borderRadius: 10,
+    marginTop: 5
+  },
+  progressText: {
+    marginTop: 5,
+    textAlign: 'center',
+    color: '#555'
+  },
+  note: {
+    marginTop: 10,
+    backgroundColor: '#FFC2D1',
+    padding: 10,
+    borderRadius: 10,
+    textAlign: 'center',
+    color: '#333'
+  },
+  button: {
+    backgroundColor: '#FF8FAB',
+    padding: 15,
+    borderRadius: 20,
+    shadowColor: '#FF8FAB',
+    shadowOpacity: 0.3,
+    shadowRadius: 10
+  },
+  buttonText: {
+    textAlign: 'center',
+    color: '#fff',
+    fontWeight: 'bold'
+  }
+});

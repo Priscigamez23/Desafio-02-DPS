@@ -1,0 +1,115 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+
+export default function LoginScreen({ navigation }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState({});
+
+  const login = () => {
+    let newErrors = {};
+
+    // Validar campos vacíos
+    if (!email || !password) {
+      newErrors.general = "Completa todos los campos";
+    }
+
+    // Validar email
+    const emailRegex = /\S+@\S+\.\S+/;
+    if (email && !emailRegex.test(email)) {
+      newErrors.email = "Correo no válido";
+    }
+
+    // Validar contraseña
+    if (password && password.length < 6) {
+      newErrors.password = "Mínimo 6 caracteres";
+    }
+
+    setErrors(newErrors);
+
+    // Si hay errores, detener
+    if (Object.keys(newErrors).length > 0) return;
+
+    navigation.navigate("Main");
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>📒 Habit Tracker</Text>
+      <Text style={styles.subtitle}>¡Bienvenido! 💖</Text>
+
+      {errors.general && (
+        <Text style={{ color: 'red', textAlign: 'center', marginBottom: 10 }}>
+          {errors.general}
+        </Text>
+      )}
+
+      <TextInput
+        style={styles.input}
+        placeholder="Email"
+        value={email}
+        onChangeText={setEmail}
+      />
+
+      {errors.email && (
+        <Text style={{ color: 'red', marginBottom: 10 }}>
+          {errors.email}
+        </Text>
+      )}
+
+      <TextInput
+        style={styles.input}
+        placeholder="Contraseña"
+        secureTextEntry
+        value={password}
+        onChangeText={setPassword}
+      />
+
+      {errors.password && (
+        <Text style={{ color: 'red', marginBottom: 10 }}>
+          {errors.password}
+        </Text>
+      )}
+
+      <TouchableOpacity style={styles.button} onPress={login}>
+        <Text style={styles.buttonText}>Ingresar</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#FFF0F5',
+    justifyContent: 'center',
+    padding: 25
+  },
+  title: {
+    fontSize: 28,
+    textAlign: 'center',
+    color: '#FF8FAB',
+    fontWeight: 'bold'
+  },
+  subtitle: {
+    textAlign: 'center',
+    marginBottom: 25,
+    color: '#555'
+  },
+  input: {
+    backgroundColor: '#fff',
+    padding: 15,
+    borderRadius: 15,
+    marginBottom: 15
+  },
+  button: {
+    backgroundColor: '#FF8FAB',
+    padding: 15,
+    borderRadius: 20
+  },
+  buttonText: {
+    textAlign: 'center',
+    color: '#fff',
+    fontWeight: 'bold'
+  }
+});
